@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purity UI Dashboard — INM320</title>
+  <meta name="description" content="INM320 CSS Framework assignment: Purity UI Dashboard rebuilt with Bootstrap 5.3, SCSS and lite-server.">
+  <!-- Bootstrap Icons (local, from npm) -->
+  <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+  <!-- Custom compiled CSS — built from scss/custom.scss (npm run build:css) -->
+  <link rel="stylesheet" href="css/custom.css">
+  <!-- Chart.js via CDN (charts only; Bootstrap itself is local via npm) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+  <!-- DESKTOP SIDEBAR (lg and up, fixed left) -->
+  <aside class="sidebar bg-white d-none d-lg-flex flex-column flex-shrink-0 p-3 position-fixed top-0 bottom-0 start-0" aria-label="Main navigation">
+    <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold mb-4 px-2">
+      <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      PURITY UI DASHBOARD
+    </a>
+
+    <nav class="nav flex-column gap-1" aria-label="Dashboard sections">
+      <a class="nav-link active d-flex align-items-center gap-3" href="#" aria-current="page"><i class="bi bi-house-fill" aria-hidden="true"></i> Dashboard</a>
+      <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i> Tables</a>
+      <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-credit-card-2-back-fill" aria-hidden="true"></i> Billing</a>
+      <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-wrench" aria-hidden="true"></i> RTL</a>
+    </nav>
+
+    <p class="sidebar-heading fw-bold text-uppercase mt-4 mb-2 px-2">Account Pages</p>
+    <nav class="nav flex-column gap-1" aria-label="Account pages">
+      <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-person-fill" aria-hidden="true"></i> Profile</a>
+      <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Sign In</a>
+      <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i> Sign Up</a>
+    </nav>
+
+    <div class="mt-auto px-2">
+      <p class="text-muted small mb-0">INM320 — CSS Framework</p>
+    </div>
+  </aside>
+
+  <!-- MOBILE SIDEBAR (Bootstrap offcanvas, below lg) -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title fs-6 fw-bold d-flex align-items-center gap-2" id="sidebarOffcanvasLabel">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        PURITY UI DASHBOARD
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="nav flex-column gap-1" aria-label="Dashboard sections (mobile)">
+        <a class="nav-link active d-flex align-items-center gap-3" href="#" aria-current="page"><i class="bi bi-house-fill" aria-hidden="true"></i> Dashboard</a>
+        <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i> Tables</a>
+        <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-credit-card-2-back-fill" aria-hidden="true"></i> Billing</a>
+        <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-wrench" aria-hidden="true"></i> RTL</a>
+      </nav>
+      <p class="sidebar-heading fw-bold text-uppercase mt-4 mb-2 px-2">Account Pages</p>
+      <nav class="nav flex-column gap-1" aria-label="Account pages (mobile)">
+        <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-person-fill" aria-hidden="true"></i> Profile</a>
+        <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Sign In</a>
+        <a class="nav-link d-flex align-items-center gap-3" href="#"><i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i> Sign Up</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content flex-grow-1 p-3 p-md-4">
+
+    <!-- Header -->
+    <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-white bg-white border d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas" aria-label="Open navigation">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+              <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-secondary">Pages</a></li>
+              <li class="breadcrumb-item active text-dark" aria-current="page">Dashboard</li>
+            </ol>
+          </nav>
+          <h1 class="h4 fw-bold mb-0">Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <label class="visually-hidden" for="projectSearch">Search projects</label>
+        <div class="input-group search-pill overflow-hidden" style="max-width: 220px;">
+          <span class="input-group-text bg-white border-0 ps-3" id="searchIcon"><i class="bi bi-search text-secondary" aria-hidden="true"></i></span>
+          <input type="search" class="form-control border-0 shadow-none" id="projectSearch" placeholder="Type here..." aria-label="Search projects" aria-describedby="searchIcon">
+        </div>
+        <a href="#" class="btn btn-white bg-white border fw-semibold"><i class="bi bi-person-fill" aria-hidden="true"></i> Sign In</a>
+        <button type="button" class="btn btn-white bg-white border" aria-label="Settings"><i class="bi bi-gear-fill" aria-hidden="true"></i></button>
+
+        <!-- Notifications dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-white bg-white border dropdown-toggle" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+            <i class="bi bi-bell-fill" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown">
+            <li><a class="dropdown-item" href="#">New order #4219423 received</a></li>
+            <li><a class="dropdown-item" href="#">Server payment confirmed for April</a></li>
+            <li><a class="dropdown-item" href="#">Design changes requested — $2,400 project</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 1: Stat cards -->
+    <section class="row g-3 g-md-4 mb-4" aria-label="Key figures">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-secondary small fw-semibold mb-1">Today's Money</p>
+              <p class="h5 fw-bold mb-1">$53,000 <span class="text-success small fw-bold">+55%</span></p>
+            </div>
+            <span class="stat-icon" aria-hidden="true"><i class="bi bi-wallet2"></i></span>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-secondary small fw-semibold mb-1">Today's Users</p>
+              <p class="h5 fw-bold mb-1">2,300 <span class="text-success small fw-bold">+5%</span></p>
+            </div>
+            <span class="stat-icon" aria-hidden="true"><i class="bi bi-globe"></i></span>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-secondary small fw-semibold mb-1">New Clients</p>
+              <p class="h5 fw-bold mb-1">+3,052 <span class="text-danger small fw-bold">-14%</span></p>
+            </div>
+            <span class="stat-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-secondary small fw-semibold mb-1">Total Sales</p>
+              <p class="h5 fw-bold mb-1">$173,000 <span class="text-success small fw-bold">+8%</span></p>
+            </div>
+            <span class="stat-icon" aria-hidden="true"><i class="bi bi-cart-fill"></i></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Row 2: REQUIRED CHANGE — Sales Overview and Active Users swapped,
+         each 50% (col-12 col-xl-6). Sales Overview first / left. -->
+    <section class="row g-3 g-md-4 mb-4" aria-label="Sales and active users">
+
+      <!-- Sales Overview — LEFT, 50% -->
+      <div class="col-12 col-xl-6">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-1">Sales Overview</h2>
+            <p class="text-secondary small mb-3"><span class="text-success fw-bold">(+5) more</span> in 2021</p>
+            <div class="chart-wrap">
+              <canvas id="salesChart" aria-label="Sales overview line chart, January to December" role="img"></canvas>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Active Users — RIGHT, 50% -->
+      <div class="col-12 col-xl-6">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <div class="active-users-panel p-3 mb-3">
+              <div class="chart-wrap-sm">
+                <canvas id="activeUsersChart" aria-label="Active users bar chart" role="img"></canvas>
+              </div>
+            </div>
+            <h2 class="h6 fw-bold mb-1">Active Users</h2>
+            <p class="text-secondary small mb-3"><span class="text-success fw-bold">(+23)</span> than last week</p>
+            <div class="row row-cols-2 row-cols-sm-4 g-3">
+              <div class="col">
+                <p class="d-flex align-items-center gap-1 small text-secondary mb-1"><i class="bi bi-people-fill text-primary" aria-hidden="true"></i> Users</p>
+                <p class="fw-bold mb-1">32,984</p>
+                <div class="progress progress-thin" role="progressbar" aria-label="Users" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 80%"></div></div>
+              </div>
+              <div class="col">
+                <p class="d-flex align-items-center gap-1 small text-secondary mb-1"><i class="bi bi-cursor-fill text-primary" aria-hidden="true"></i> Clicks</p>
+                <p class="fw-bold mb-1">2,42m</p>
+                <div class="progress progress-thin" role="progressbar" aria-label="Clicks" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 65%"></div></div>
+              </div>
+              <div class="col">
+                <p class="d-flex align-items-center gap-1 small text-secondary mb-1"><i class="bi bi-cart-fill text-primary" aria-hidden="true"></i> Sales</p>
+                <p class="fw-bold mb-1">2,400$</p>
+                <div class="progress progress-thin" role="progressbar" aria-label="Sales" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 55%"></div></div>
+              </div>
+              <div class="col">
+                <p class="d-flex align-items-center gap-1 small text-secondary mb-1"><i class="bi bi-box-fill text-primary" aria-hidden="true"></i> Items</p>
+                <p class="fw-bold mb-1">320</p>
+                <div class="progress progress-thin" role="progressbar" aria-label="Items" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 40%"></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Row 3: Projects + Orders Overview -->
+    <section class="row g-3 g-md-4 mb-4" aria-label="Projects and orders">
+      <div class="col-12 col-xl-8">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h6 fw-bold mb-1">Projects</h2>
+                <p class="text-secondary small mb-0"><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i> <span class="fw-bold">30 done</span> this month</p>
+              </div>
+              <button type="button" class="btn btn-primary text-white fw-semibold" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> New Project
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0" id="projectsTable">
+                <thead>
+                  <tr class="text-secondary small text-uppercase">
+                    <th scope="col">Companies</th>
+                    <th scope="col">Members</th>
+                    <th scope="col">Budget</th>
+                    <th scope="col">Completion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="d-flex align-items-center gap-2"><span class="company-icon" aria-hidden="true">Xd</span><span class="fw-semibold small">Chakra Soft UI Version</span></span></td>
+                    <td><span class="member-avatar bg-primary" title="Esther">E</span><span class="member-avatar bg-success" title="Alex">A</span><span class="member-avatar bg-warning text-dark" title="Sam">S</span><span class="member-avatar bg-danger" title="Mia">M</span></td>
+                    <td class="small fw-semibold">$14,000</td>
+                    <td><span class="small fw-semibold text-primary">60%</span><div class="progress progress-thin mt-1" role="progressbar" aria-label="Chakra Soft UI Version completion" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 60%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="d-flex align-items-center gap-2"><span class="company-icon" aria-hidden="true">At</span><span class="fw-semibold small">Add Progress Track</span></span></td>
+                    <td><span class="member-avatar bg-success" title="Alex">A</span><span class="member-avatar bg-danger" title="Mia">M</span></td>
+                    <td class="small fw-semibold">$3,000</td>
+                    <td><span class="small fw-semibold text-primary">10%</span><div class="progress progress-thin mt-1" role="progressbar" aria-label="Add Progress Track completion" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 10%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="d-flex align-items-center gap-2"><span class="company-icon" aria-hidden="true">Sl</span><span class="fw-semibold small">Fix Platform Errors</span></span></td>
+                    <td><span class="member-avatar bg-primary" title="Esther">E</span><span class="member-avatar bg-warning text-dark" title="Sam">S</span></td>
+                    <td class="small fw-semibold">Not set</td>
+                    <td><span class="small fw-semibold text-primary">100%</span><div class="progress progress-thin mt-1" role="progressbar" aria-label="Fix Platform Errors completion" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 100%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="d-flex align-items-center gap-2"><span class="company-icon" aria-hidden="true">Sp</span><span class="fw-semibold small">Launch our Mobile App</span></span></td>
+                    <td><span class="member-avatar bg-danger" title="Mia">M</span><span class="member-avatar bg-primary" title="Esther">E</span><span class="member-avatar bg-success" title="Alex">A</span><span class="member-avatar bg-warning text-dark" title="Sam">S</span></td>
+                    <td class="small fw-semibold">$32,000</td>
+                    <td><span class="small fw-semibold text-primary">100%</span><div class="progress progress-thin mt-1" role="progressbar" aria-label="Launch our Mobile App completion" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 100%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="d-flex align-items-center gap-2"><span class="company-icon" aria-hidden="true">Jp</span><span class="fw-semibold small">Add the New Pricing Page</span></span></td>
+                    <td><span class="member-avatar bg-warning text-dark" title="Sam">S</span><span class="member-avatar bg-primary" title="Esther">E</span></td>
+                    <td class="small fw-semibold">$400</td>
+                    <td><span class="small fw-semibold text-primary">25%</span><div class="progress progress-thin mt-1" role="progressbar" aria-label="Add the New Pricing Page completion" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 25%"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="d-flex align-items-center gap-2"><span class="company-icon" aria-hidden="true">In</span><span class="fw-semibold small">Redesign New Online Shop</span></span></td>
+                    <td><span class="member-avatar bg-success" title="Alex">A</span><span class="member-avatar bg-danger" title="Mia">M</span><span class="member-avatar bg-primary" title="Esther">E</span></td>
+                    <td class="small fw-semibold">$7,600</td>
+                    <td><span class="small fw-semibold text-primary">40%</span><div class="progress progress-thin mt-1" role="progressbar" aria-label="Redesign New Online Shop completion" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: 40%"></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="text-secondary small text-center mt-3 mb-0 d-none" id="noProjectsMsg">No projects match your search.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-4">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-1">Orders Overview</h2>
+            <p class="text-secondary small mb-4"><span class="text-success fw-bold">+30%</span> this month</p>
+            <ul class="list-unstyled mb-0">
+              <li class="timeline-item">
+                <span class="timeline-icon bg-primary" aria-hidden="true"><i class="bi bi-bell-fill"></i></span>
+                <p class="fw-semibold small mb-0">$2400, Design changes</p>
+                <p class="text-secondary small mb-0">22 DEC 7:20 PM</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-icon bg-danger" aria-hidden="true"><i class="bi bi-bag-fill"></i></span>
+                <p class="fw-semibold small mb-0">New order #4219423</p>
+                <p class="text-secondary small mb-0">21 DEC 11:21 PM</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-icon bg-info" aria-hidden="true"><i class="bi bi-credit-card-fill"></i></span>
+                <p class="fw-semibold small mb-0">Server Payments for April</p>
+                <p class="text-secondary small mb-0">21 DEC 9:28 PM</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-icon bg-warning" aria-hidden="true"><i class="bi bi-credit-card-2-front-fill"></i></span>
+                <p class="fw-semibold small mb-0">New card added for order #3210145</p>
+                <p class="text-secondary small mb-0">20 DEC 3:52 PM</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-icon" style="background-color:#805AD5" aria-hidden="true"><i class="bi bi-box-seam-fill"></i></span>
+                <p class="fw-semibold small mb-0">Unlock packages for Development</p>
+                <p class="text-secondary small mb-0">19 DEC 11:35 PM</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-icon bg-dark" aria-hidden="true"><i class="bi bi-bag-check-fill"></i></span>
+                <p class="fw-semibold small mb-0">New order #9851258</p>
+                <p class="text-secondary small mb-0">18 DEC 4:41 PM</p>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="text-center text-secondary small pb-2">Purity UI Dashboard — INM320 CSS Framework assignment</footer>
+  </main>
+
+  <!-- NEW PROJECT MODAL + FORM -->
+  <div class="modal fade" id="newProjectModal" tabindex="-1" aria-labelledby="newProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="newProjectForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold" id="newProjectModalLabel">New Project</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="projectName" class="form-label fw-semibold">Project name</label>
+            <input type="text" class="form-control" id="projectName" placeholder="e.g. Redesign New Online Shop" required>
+          </div>
+          <div class="mb-3">
+            <label for="projectCompany" class="form-label fw-semibold">Company</label>
+            <input type="text" class="form-control" id="projectCompany" placeholder="e.g. Chakra Soft UI" required>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="projectBudget" class="form-label fw-semibold">Budget</label>
+              <input type="text" class="form-control" id="projectBudget" placeholder="$14,000">
+            </div>
+            <div class="col-6">
+              <label for="projectStatus" class="form-label fw-semibold">Status</label>
+              <select class="form-select" id="projectStatus">
+                <option>In progress</option>
+                <option>Not started</option>
+                <option>Done</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-3">
+            <label for="projectCompletion" class="form-label fw-semibold">Completion: <output id="completionOutput" for="projectCompletion">60%</output></label>
+            <input type="range" class="form-range" id="projectCompletion" min="0" max="100" value="60">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary text-white fw-semibold">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast: shown after a project is added -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="projectToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">Project added.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (local, from npm) + dashboard logic -->
+  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

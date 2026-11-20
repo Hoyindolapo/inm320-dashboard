@@ -1,0 +1,211 @@
+// ==========================================================================
+// INM320 — Purity UI Dashboard
+// SCSS source of truth. Compiled with:
+//   npm run build:css   (sass scss/custom.scss css/custom.css)
+// Bootstrap variable overrides MUST come before the Bootstrap import.
+// ==========================================================================
+
+// --- Brand / theme overrides (from the Figma design) -----------------------
+$primary: #4fd1c5; // teal — primary accent
+$dark: #171e37; // dark navy panel / sidebar text
+$body-bg: #f8f9fa; // page background
+$body-color: #2d3748; // main text
+$secondary: #718096; // muted grey text
+$success: #48bb78;
+$danger: #e53e3e;
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  Helvetica, Arial, sans-serif;
+$border-radius: 0.75rem;
+$border-radius-lg: 1rem; // ~16px cards
+$border-radius-sm: 0.5rem;
+$card-border-width: 0;
+$card-border-radius: $border-radius-lg;
+$card-box-shadow: 0 0.25rem 1.25rem rgba(26, 32, 44, 0.06);
+$btn-border-radius: $border-radius-sm;
+$input-border-radius: 2rem;
+
+// --- Bootstrap -------------------------------------------------------------
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// --- Custom dashboard styles (kept small; layout uses Bootstrap utilities) -
+
+// Main content sits beside the fixed desktop sidebar
+.main-content {
+  @media (min-width: 992px) {
+    margin-left: 250px;
+  }
+}
+
+body {
+  background-color: $body-bg;
+  font-family: $font-family-sans-serif;
+}
+
+// Sidebar (desktop, fixed) / offcanvas (mobile)
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+
+  .nav-link {
+    color: $secondary;
+    font-weight: 500;
+    border-radius: $border-radius;
+    padding: 0.65rem 0.9rem;
+
+    i {
+      font-size: 1.05rem;
+    }
+
+    &:hover {
+      color: $dark;
+      background-color: rgba(23, 30, 55, 0.04);
+    }
+
+    &.active {
+      color: $dark;
+      font-weight: 700;
+      background-color: #fff;
+      box-shadow: 0 0.25rem 1rem rgba(26, 32, 44, 0.12);
+
+      i {
+        color: $primary;
+      }
+    }
+  }
+}
+
+.sidebar-heading {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #a0aec0;
+}
+
+// Teal 2x2-grid logo mark
+.logo-mark {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 30px;
+  height: 30px;
+
+  span {
+    background-color: $primary;
+    border-radius: 3px;
+  }
+}
+
+// Stat cards — teal rounded-square icon
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $primary;
+  color: #fff;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+// Search pill in the header
+.search-pill {
+  border-radius: 2rem;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+}
+
+// Dark Active Users panel
+.active-users-panel {
+  background-color: $dark;
+  border-radius: $border-radius-lg;
+}
+
+// Company icon in the Projects table
+.company-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $dark;
+  color: #fff;
+  border-radius: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+// Overlapping member avatars
+.member-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin-left: -8px;
+
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+// Timeline (Orders Overview)
+.timeline-item {
+  position: relative;
+  padding-left: 3rem;
+  padding-bottom: 1.4rem;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 34px;
+    bottom: 0;
+    width: 2px;
+    background-color: #e2e8f0;
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+}
+
+.timeline-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+}
+
+// Thin teal progress bars
+.progress-thin {
+  height: 4px;
+}
+
+// Chart canvases keep a fixed height so cards stay tidy
+.chart-wrap {
+  position: relative;
+  height: 260px;
+}
+
+.chart-wrap-sm {
+  position: relative;
+  height: 170px;
+}
