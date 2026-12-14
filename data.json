@@ -1,0 +1,88 @@
+{
+  "projects": [
+    {
+      "initials": "Ml",
+      "name": "Moins Logistics Website",
+      "members": [
+        { "name": "Oyin", "initial": "O", "colorClass": "bg-primary" },
+        { "name": "Kemi", "initial": "K", "colorClass": "bg-success" },
+        { "name": "Dayo", "initial": "D", "colorClass": "bg-warning text-dark" }
+      ],
+      "budget": "$4,500",
+      "completion": 70
+    },
+    {
+      "initials": "Ss",
+      "name": "SolSip Social Media Campaign",
+      "members": [
+        { "name": "Oyin", "initial": "O", "colorClass": "bg-primary" },
+        { "name": "Tayo", "initial": "T", "colorClass": "bg-danger" }
+      ],
+      "budget": "$2,800",
+      "completion": 85
+    },
+    {
+      "initials": "Dd",
+      "name": "Dairy Drop Wireframes",
+      "members": [
+        { "name": "Oyin", "initial": "O", "colorClass": "bg-primary" },
+        { "name": "Kemi", "initial": "K", "colorClass": "bg-success" }
+      ],
+      "budget": "$1,200",
+      "completion": 100
+    },
+    {
+      "initials": "Ps",
+      "name": "Pause Screen-Break PSA",
+      "members": [
+        { "name": "Dayo", "initial": "D", "colorClass": "bg-warning text-dark" },
+        { "name": "Oyin", "initial": "O", "colorClass": "bg-primary" },
+        { "name": "Tayo", "initial": "T", "colorClass": "bg-danger" }
+      ],
+      "budget": "$900",
+      "completion": 45
+    },
+    {
+      "initials": "Or",
+      "name": "Oyra Studio Brand Identity",
+      "members": [
+        { "name": "Oyin", "initial": "O", "colorClass": "bg-primary" },
+        { "name": "Russ", "initial": "R", "colorClass": "bg-success" }
+      ],
+      "budget": "Not set",
+      "completion": 20
+    }
+  ],
+  "orders": [
+    {
+      "title": "$1,500, Website design deposit",
+      "date": "14 DEC 9:15 AM",
+      "icon": "bi-palette-fill",
+      "colorClass": "bg-primary"
+    },
+    {
+      "title": "New order #7731204",
+      "date": "13 DEC 4:02 PM",
+      "icon": "bi-bag-fill",
+      "colorClass": "bg-danger"
+    },
+    {
+      "title": "Video editing invoice paid",
+      "date": "12 DEC 1:48 PM",
+      "icon": "bi-camera-video-fill",
+      "colorClass": "bg-info"
+    },
+    {
+      "title": "New card added for order #5528361",
+      "date": "11 DEC 6:30 PM",
+      "icon": "bi-credit-card-2-front-fill",
+      "colorClass": "bg-warning"
+    },
+    {
+      "title": "Logo package delivered",
+      "date": "10 DEC 11:10 AM",
+      "icon": "bi-box-seam-fill",
+      "colorClass": "bg-dark"
+    }
+  ]
+}
